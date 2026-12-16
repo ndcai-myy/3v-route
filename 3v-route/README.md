@@ -25,5 +25,6 @@
 改了 `index.html` 后，把 `sw.js` 第 2 行的版本号 `V` 也改掉再上传。手机联网打开两次即可换成新版，记录不受影响。
 
 ## 来源与许可
-- 路线出自 Rob Smart 的 Meribel Unplugged 6 Day Ski Guide，版权属原作者。本应用仅供个人和朋友间使用；网址是公开的，请不要公开传播。
+- “环线”标签页（全景大环线）出自 Méribel 旅游局的 Les plus beaux panoramas des 3 Vallées（meribel.net，2022-02-25 发布），标“推断”的步骤是按官方雪道图和 OSM 补的连接段。
+- 6 日路线出自 Rob Smart 的 Meribel Unplugged 6 Day Ski Guide，版权属原作者。本应用仅供个人和朋友间使用；网址是公开的，请不要公开传播。
 - 地图数据 © OpenStreetMap 贡献者，ODbL 许可，2026-12-16 导出。

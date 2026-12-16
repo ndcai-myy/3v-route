@@ -74,10 +74,10 @@ h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.1;mar
 <div class="wrap">
 <header>
   <h1>三峡谷6日滑雪路线</h1>
-  <p class="credit">路线出自 Rob Smart 的 <a href="https://meribel-unplugged.co.uk/?p=21022" target="_blank" rel="noopener">Meribel Unplugged 6 Day Ski Guide（中级）</a>，原文 2023-08-09 更新。说明文字为中文转述，细节以原文和当天缆车开放情况为准。</p>
+  <p class="credit">路线出自 Rob Smart 的 <a href="https://meribel-unplugged.co.uk/?p=21022" target="_blank" rel="noopener">Meribel Unplugged 6 Day Ski Guide（中级）</a>，原文 2023-08-09 更新。说明文字为中文转述，细节以原文和当天缆车开放情况为准。“环线”标签页另出自 Méribel 旅游局的 <a href="https://www.meribel.net/journee-au-ski-facile-dans-les-3-vallees" target="_blank" rel="noopener">Les plus beaux panoramas des 3 Vallées</a>（2022-02-25 发布）。</p>
 </header>
 <p class="credit" id="offl" role="status">离线缓存：检查中…</p>
-<nav class="tabs" id="tabs" role="tablist" aria-label="选择第几天"></nav>
+<nav class="tabs" id="tabs" role="tablist" aria-label="选择第几天或环线"></nav>
 <div id="inst" hidden><span>想在雪场离线用：iPhone 请在 Safari 里点“分享”→“添加到主屏幕”，安卓在浏览器菜单里选“安装应用”或“添加到主屏幕”。以后从主屏幕图标打开，记录也保存在那里。</span><button type="button" id="instx" aria-label="关闭提示">×</button></div>
 </div>
 
@@ -222,6 +222,7 @@ details.notes li{margin:4px 0}
         <li>官方图上已没有的雪道名：Roc de Tougne 一侧的 Lagopède（同位置的红道现为 Julie，清单按此标注，属推断）、Pic Noir（Col de la Loze 往 Altiport 现为蓝道 Pic bleu 和黑道 Tétras）、Grand Duc、Méribel 一侧的 Altiport。Bouvreuil、Gravelles、Jockeys、Provères 在这张官方图上没有标名，但 OSM 里有。</li>
         <li>Campagnol 在官方图和 OSM 上都是黑道，攻略称它为红道，请按自己水平决定。</li>
         <li>缆车现名（官方图与 OSM 一致）：St Martin 2 → St Martin Express；Masse 1 + Masse 2 → Pointe de la Masse；Roc des 3 Marches 1/2 → Roc 1 / Roc 2；3 Vallées 2 → 3 Vallées；Plan de l'Homme 和 Roc de Fer 吊椅 → Legends（<a href="https://www.skiresort.info/ski-resort/les-3-vallees-val-thorensles-menuiresmeribelcourchevel/ski-lifts/l105647" target="_blank" rel="noopener">skiresort.info</a>）。Côte Brune 现为厢式缆车，Tougnète 2 为吊椅。</li>
+        <li>“环线”标签页是 Méribel 旅游局 2022 年发布的全景路线，原文没有时间安排，也没写明全部雪道；标了“推断”的步骤是我按官方雪道图和 OSM 补的连接段。Courchevel 一侧的 Loze 缆车原文称吊椅，OSM 标为两条拖牵。</li>
         <li>餐饮点营业情况每季会变，出发前请自行确认。攻略版权属于原作者，本页仅供个人使用。</li>
       </ul>
     </details>
@@ -450,7 +451,42 @@ const DAYS=[
  {t:'15:00',h:'最后一趟',steps:[
   L('Saulire Express','坐到顶',SAULIRE_X),
   R('滑回 Méribel 一侧','到 Folie Douce（攻略写周五）。未给雪道名')]},
- {t:'17:00',h:'Après-ski',steps:[E('Après 可选',[['Le Rond Point','门口有免费巴士',f('Rond point')],JACKS,LDV])]}]}
+ {t:'17:00',h:'Après-ski',steps:[E('Après 可选',[['Le Rond Point','门口有免费巴士',f('Rond point')],JACKS,LDV])]}]},
+
+{id:7,tag:'环线',name:'全景大环线',sub:'一天绕三个山谷、看四处全景，全程蓝道和绿道：La Saulire、Col de la Loze、Pointe de la Masse、Col de la Chambre。出自 Méribel 旅游局的一日路线，不属于 6 日攻略。',warn:'原文没有给时间。路线很长，请尽早出发，并在缆车站查好当天各山谷连接缆车的末班时间',blocks:[
+ {t:'出发',h:'上 La Saulire',alt:{g:'start',k:'A',label:'从 Mottaret 出发（原文）'},steps:[
+  L('Pas du Lac 1 + 2','从 Mottaret 坐到 Saulire 山顶',[l('Pas du Lac 1'),l('Pas du Lac 2')])]},
+ {t:'出发',h:'上 La Saulire',alt:{g:'start',k:'B',label:'从 Méribel 中心出发'},steps:[
+  L('Saulire Express 1 + 2','从 Chaudanne 坐到 Saulire 山顶，到的是同一个全景点。原文从 Mottaret 出发，这个起点是我按地图加的',SAULIRE_X)]},
+ {t:'全景 1',h:'La Saulire',steps:[
+  I('全景 1 · La Saulire','原文：可以看到 Vanoise、Écrins 和勃朗峰山群的主要山峰')]},
+ {t:'上午',h:'下到 Courchevel，上 Col de la Loze',steps:[
+  R('Creux → Lac des Creux → Altiport → Bellecôte','蓝道接绿道，一路滑到 Courchevel 1850。原文写作 lac Creux、Altiport、Bellecote',[p('Creux'),p('Lac des Creux'),p('Altiport',[6.632,45.388]),p('Bellecôte')]),
+  L('Loze（Courchevel 一侧）','从 1850 上山。原文称它为吊椅，OSM 标的是并排两条拖牵 Loze A / Loze B。不想坐拖牵的话，可改坐旁边的 Chenus 厢式缆车，再沿绿道 Loze Est 滑到 Arolles 起点，这个备选是我按地图加的',[l('Loze A'),l('Loze B')]),
+  R('Arolles','蓝道，滑到 Dou des Lanches 吊椅底',[p('Arolles',[6.613,45.414])]),
+  L('Dou des Lanches','坐到 Col de la Loze',[l('Dou des Lanches')]),
+  I('全景 2 · Col de la Loze（2304 m）','原文：俯瞰 Tarentaise 山谷')]},
+ {t:'中午前后',h:'回 Méribel，转去 Roc des 3 Marches',steps:[
+  R('Pic Bleu → Blanchot（推断）','原文只说“沿很容易的雪道滑到 Altiport”，没给雪道名。按官方图，从 Col de la Loze 下来的蓝道是 Pic Bleu，再接绿道 Blanchot 到 Altiport，这是我的推断',[p('Pic Bleu'),p('Blanchot',[6.585,45.398])]),
+  R('Forêt → Doron','绿道接蓝道，滑到 Chaudanne 的 Tougnète 1 缆车底',[p('Forêt'),p('Doron')]),
+  I('午餐','原文没有推荐餐厅。这时正好路过 Méribel 中心，可以在这里吃，或者留到 Les Menuires 再吃'),
+  L('Tougnète 1','坐到中站',[l('Tougnète 1')]),
+  R('Perdrix','绿道，滑到 Mottaret',[p('Perdrix')]),
+  L('Plattières','原文写作 Plattière',[l('Plattieres')]),
+  L('Bouquetin','吊椅，上到 Roc des 3 Marches（2704 m）',[l('Bouquetin')])]},
+ {t:'下午',h:'Les Menuires 和 Pointe de la Masse',steps:[
+  R('3 Marches','蓝道，往 Les Menuires 方向。这条道到 Roc 1 缆车顶站为止',[p('3 Marches')]),
+  R('Violette → Boulevard de la Masse（推断）','原文只写了 3 Marches，没写后半段。按官方图和 OSM，可沿绿道 Violette 下到 La Croisette，再沿绿道 Boulevard de la Masse 到 Pointe de la Masse 缆车底，这是我按地图补的',[p('Violette'),p('Boulevard de la Masse')]),
+  L('Pointe de la Masse','原文写“新的 Masse 1 和 Masse 2”，现在是一条直达山顶的厢式缆车',[l('Pointe de la Masse')]),
+  I('全景 3 · Pointe de la Masse（2804 m）','Les Menuires 的最高点。原文：可以看到 Lou 山谷和 Maurienne 山谷'),
+  R('Bouquetin → Vallons','两条蓝道，滑回 Les Menuires 的 Reberty 吊椅底。原文写作 Vallon',[p('Bouquetin'),p('Vallons')])]},
+ {t:'傍晚前',h:'Col de la Chambre，回 Méribel',steps:[
+  L('Reberty','吊椅',[l('Reberty')]),
+  L('Bruyères 1 + 2','厢式缆车坐到顶。这是回 Méribel 山谷前的最后一段上行缆车，请提前查好末班时间',[l('Bruyères 1'),l('Bruyères 2')]),
+  I('全景 4 · Col de la Chambre（2850 m）','下缆车后滑一小段蓝道就到。360° 全景，有插画师 Lauriane Miara 画的取景框；原文说傍晚的光线最好'),
+  R('Lac de la Chambre','蓝道，回到 Méribel 一侧。OSM 里顶部有一小段同名岔道标为红道，走蓝色指示',[p('Lac de la Chambre')]),
+  R('Ours','蓝道，沿途能看到 Tuéda 湖。官方图上 Lac de la Chambre 直接连到 Ours；OSM 把中间一段叫作 Mures Rouges，地图上一并标出',[p('Mures Rouges'),p('Ours',OURS)]),
+  R('Truite','绿道，回到 Méribel 中心',[p('Truite')])]}]}
 ];
 
 /* ---------- 状态 ---------- */
@@ -459,8 +495,8 @@ let S={day:1,cur:{},alt:{}}, DONE={steps:{},free:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.cur&&s.alt) S=s;}catch(e){}
 try{const d=JSON.parse(localStorage.getItem(DKEY)||'null'); if(d&&d.steps&&Array.isArray(d.free)) DONE=d;}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S)); localStorage.setItem(DKEY,JSON.stringify(DONE));}catch(e){}};
-const hd=()=>{const m=/^#day-([1-6])$/.exec(location.hash); return m?+m[1]:null;};
-if(hd()) S.day=hd();
+const hd=()=>{const m=/^#day-([1-9])$/.exec(location.hash); return m?+m[1]:null;};
+if(hd()&&DAYS.some(d=>d.id===hd())) S.day=hd();
 DAYS.forEach(d=>d.blocks.forEach((b,bi)=>b.steps.forEach((st,si)=>{st.key=d.id+'.'+bi+'.'+si; st.r=[]; st.ids=[]; st.miss=[];})));
 
 const ICON={
@@ -642,9 +678,10 @@ document.getElementById('pick').addEventListener('click',e=>{
 });
 
 /* ---------- 清单渲染 ---------- */
+const dlab=d=>d.tag?d.tag:'第 '+d.id+' 天';
 const dayProg=d=>{ const st=flat(d); return [st.filter(x=>DONE.steps[x.key]).length, st.length]; };
 function renderTabs(){
-  document.getElementById('tabs').innerHTML=DAYS.map(d=>{ const [a,n]=dayProg(d); return `<button class="tab" role="tab" type="button" aria-selected="${d.id===S.day}" data-day="${d.id}"><b>DAY ${d.id}<em>${a}/${n}</em></b><span>${esc(d.name)}</span></button>`; }).join('');
+  document.getElementById('tabs').innerHTML=DAYS.map(d=>{ const [a,n]=dayProg(d); return `<button class="tab" role="tab" type="button" aria-selected="${d.id===S.day}" data-day="${d.id}"><b>${d.tag?esc(d.tag):'DAY '+d.id}<em>${a}/${n}</em></b><span>${esc(d.name)}</span></button>`; }).join('');
   const sel=document.querySelector('.tab[aria-selected="true"]'); if(sel&&sel.scrollIntoView) sel.scrollIntoView({inline:'nearest',block:'nearest'});
 }
 function chips(st){
@@ -660,13 +697,13 @@ function chips(st){
 }
 function renderDay(){
   const day=today(), steps=flat(day), ci=curIdx(day,steps.length), ch=S.alt[day.id]||{}, [pa,pn]=dayProg(day);
-  let h=`<div class="dayhead"><h2>第 ${day.id} 天 · ${esc(day.name)}</h2><p>${esc(day.sub)}</p>${day.warn?`<span class="warn">${esc(day.warn)}</span>`:''}<div class="prog">已完成 ${pa} / ${pn} 步</div></div>`, i=0;
+  let h=`<div class="dayhead"><h2>${dlab(day)} · ${esc(day.name)}</h2><p>${esc(day.sub)}</p>${day.warn?`<span class="warn">${esc(day.warn)}</span>`:''}<div class="prog">已完成 ${pa} / ${pn} 步</div></div>`, i=0;
   day.blocks.forEach(b=>{
     let altUI='';
     if(b.alt){
       if((ch[b.alt.g]||'A')!==b.alt.k) return;
       const opts=day.blocks.filter(x=>x.alt&&x.alt.g===b.alt.g);
-      altUI=`<div class="alts" role="group" aria-label="选择返回路线">`+opts.map(x=>`<button type="button" data-g="${x.alt.g}" data-k="${x.alt.k}" aria-pressed="${b.alt.k===x.alt.k}">${esc(x.alt.label)}</button>`).join('')+`</div>`;
+      altUI=`<div class="alts" role="group" aria-label="选择路线方案">`+opts.map(x=>`<button type="button" data-g="${x.alt.g}" data-k="${x.alt.k}" aria-pressed="${b.alt.k===x.alt.k}">${esc(x.alt.label)}</button>`).join('')+`</div>`;
     }
     h+=`<div class="block"><div class="bh"><time>${esc(b.t)}</time><span>${esc(b.h)}</span></div>${altUI}<ol class="steps">`;
     b.steps.forEach(st=>{
@@ -682,7 +719,7 @@ function renderDay(){
   });
   document.getElementById('day').innerHTML=h;
   const st=steps[ci];
-  document.getElementById('nowpos').textContent=`第 ${day.id} 天 · 第 ${ci+1} / ${steps.length} 步${DONE.steps[st.key]?' · 已打勾':''}`;
+  document.getElementById('nowpos').textContent=`${dlab(day)} · 第 ${ci+1} / ${steps.length} 步${DONE.steps[st.key]?' · 已打勾':''}`;
   document.getElementById('nowname').textContent=st.n;
   document.getElementById('prev').disabled=ci===0;
   document.getElementById('skip').disabled=ci===steps.length-1;
@@ -712,7 +749,7 @@ document.getElementById('fitstep').addEventListener('click',()=>{MODE='step'; fo
 const center=()=>{const r=svg.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2];};
 document.getElementById('zin').addEventListener('click',()=>zoomAt(...center(),1/1.6));
 document.getElementById('zout').addEventListener('click',()=>zoomAt(...center(),1.6));
-addEventListener('hashchange',()=>{const d=hd(); if(d&&d!==S.day){S.day=d; MODE='day'; render(false);}});
+addEventListener('hashchange',()=>{const d=hd(); if(d&&d!==S.day&&DAYS.some(x=>x.id===d)){S.day=d; MODE='day'; render(false);}});
 const PT=new Map(); let pinch=0, tap=null;
 svg.addEventListener('pointerdown',e=>{ try{svg.setPointerCapture(e.pointerId);}catch(_){} PT.set(e.pointerId,[e.clientX,e.clientY]); pinch=0; cancelAnimationFrame(anim); tap=PT.size===1?{x:e.clientX,y:e.clientY,t:performance.now()}:null; });
 svg.addEventListener('pointermove',e=>{
@@ -752,7 +789,7 @@ size(); render(false,true);
 
 /* ---------- 离线缓存与安装提示 ---------- */
 (function(){
-  const VER='2026-12-16a', off=document.getElementById('offl'), set=t=>{off.textContent=t;};
+  const VER='2026-12-16b', off=document.getElementById('offl'), set=t=>{off.textContent=t;};
   const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   let hid=false; try{hid=localStorage.getItem('tv6-inst-x')==='1';}catch(e){}
   const inst=document.getElementById('inst'); if(!standalone&&!hid) inst.hidden=false;
